@@ -1,5 +1,6 @@
 <nav class="site-nav" aria-label="Main">
   <ul>
+    <li><a href="{{ "/" | relative_url }}"{% if page.url == "/" %} class="active"{% endif %}>Home</a></li>
     <li><a href="{{ "/about/" | relative_url }}"{% if page.url == "/about/" %} class="active"{% endif %}>About</a></li>
     <li><a href="{{ "/projects/" | relative_url }}"{% if page.url == "/projects/" %} class="active"{% endif %}>Projects</a></li>
     <li><a href="{{ "/thoughts/" | relative_url }}"{% if page.url == "/thoughts/" or page.layout == "post" %} class="active"{% endif %}>Blog</a></li>
@@ -7,6 +8,5 @@
     <li><a href="{{ "/poems/" | relative_url }}">Poems</a></li>
     <li><a href="{{ "/fugue/" | relative_url }}"{% if page.url == "/fugue/" %} class="active"{% endif %}>Fugue</a></li>
     <li><a href="{{ "/music/" | relative_url }}"{% if page.url == "/music/" %} class="active"{% endif %}>Music</a></li>
-    <li><a href="{{ site.field_notes_url }}"><s>Field Notes</s></a></li>
   </ul>
 </nav>

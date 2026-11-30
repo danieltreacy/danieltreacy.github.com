@@ -66,6 +66,8 @@ plugins:
 # Feeds: jekyll-feed makes /feed.xml (blog posts) and /notes/feed.xml.
 # everything.xml and poems-feed.xml are written by hand.
 feed:
+  icon: /assets/feed-icon.png # shown next to the feed in readers; all four feeds use it
+  logo: /assets/feed-icon.png
   collections:
     notes:
       path: "/notes/feed.xml"

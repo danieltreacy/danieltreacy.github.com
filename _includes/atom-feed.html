@@ -13,6 +13,12 @@
   <link href="{{ include.home | default: "/" | absolute_url }}" rel="alternate" type="text/html" />
   <id>{{ page.url | absolute_url | xml_escape }}</id>
   <updated>{% if items.size > 0 %}{{ items.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  {%- if site.feed.icon %}
+  <icon>{{ site.feed.icon | absolute_url | xml_escape }}</icon>
+  {%- endif %}
+  {%- if site.feed.logo %}
+  <logo>{{ site.feed.logo | absolute_url | xml_escape }}</logo>
+  {%- endif %}
   <author><name>{{ site.title | xml_escape }}</name></author>
   {%- for item in items limit: 50 %}
   {%- assign kind = item.collection -%}

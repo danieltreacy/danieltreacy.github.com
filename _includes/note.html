@@ -1,10 +1,20 @@
 {% comment %}
   One note. Pass note=<the note>; pass body=content when rendering the note's
   own page, where note.content is still the unrendered markdown.
+  Pass embed=true to show it as a card inside a post (see embed-note.html).
   The note's id (used for likes) is the last part of its URL, e.g. 20261130-143200.
 {% endcomment %}
 {% assign note_id = include.note.url | remove: "/notes/" | remove: "/" %}
+{% if include.embed %}
+<article class="note note-embed h-entry">
+  <header class="note-embed-head p-author h-card">
+    <img class="u-photo" src="{{ "/assets/daniel-photo.webp" | relative_url }}" alt="" width="28" height="28">
+    <a class="p-name u-url" href="{{ "/notes/" | relative_url }}">{{ site.title | escape }}</a>
+    <span class="note-embed-kind">Note</span>
+  </header>
+{% else %}
 <article class="note h-entry" id="{{ note_id }}">
+{% endif %}
   <div class="note-body e-content">
     {{ include.body | default: include.note.content }}
   </div>

@@ -51,7 +51,9 @@ title: "$title"
 $body
 EOF
 
+id="${stamp:0:4}${stamp:5:2}${stamp:8:2}-${stamp:11}"
 echo "Wrote $file"
+echo "Embed it in a post with: {% include embed-note.html id=\"$id\" %}"
 
 if $publish; then
   git add "$file"

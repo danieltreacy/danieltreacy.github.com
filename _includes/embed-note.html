@@ -1,0 +1,15 @@
+{% comment %}
+  Embed one of your notes in a post or page:
+
+    {% include embed-note.html id="20261130-122626" %}
+
+  The id is the last part of the note's URL (bin/note prints it).
+{% endcomment %}
+{% assign embed_url = "/notes/" | append: include.id | append: "/" %}
+{% assign embed_note = site.notes | where: "url", embed_url | first %}
+{% if embed_note %}
+{% capture embed_body %}{{ embed_note.content | markdownify }}{% endcapture %}
+{% include note.html note=embed_note body=embed_body embed=true %}
+{% else %}
+<p class="note-embed-missing">Missing note: <code>{{ include.id }}</code></p>
+{% endif %}

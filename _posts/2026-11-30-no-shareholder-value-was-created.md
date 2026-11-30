@@ -13,7 +13,7 @@ There's no algorithm.
 
 I guess there's no visibility either, but I dunno man, I'm just tired of platforms owning my shit.
 
-How will my content get discovered if it's flowing in the content river with everyone else's?
+How will my content get discovered if it's not flowing in the content river with everyone else's?
 
 Honestly, I'd rather people discover/follow me because of the work I do out IRL in my community, society, and the broader world, than inside a walled content garden.
 

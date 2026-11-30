@@ -70,7 +70,12 @@ a {
 .layout {
   position: relative;
   display: grid;
-  grid-template-columns: 240px 260px minmax(0, 1fr);
+  /* Bio on the left; nav runs across the top of the content on the right */
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-areas:
+    "bio nav"
+    "bio content";
+  grid-template-rows: auto 1fr;
   column-gap: 3.5rem;
   max-width: 1280px;
   margin: 0 auto;
@@ -97,13 +102,16 @@ a {
   line-height: 1.2;
 }
 
-/* Centre: nav */
+.col-bio { grid-area: bio; }
+.col-nav { grid-area: nav; }
+.col-content { grid-area: content; margin-top: 2.5rem; }
+
+/* Nav: a row above the content */
 .site-nav {
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.35rem; }
   a {
     font-family: "Fineliner", "Sora", sans-serif;
-    font-size: 2.4rem;
+    font-size: 1.8rem;
     line-height: 1.4;
     &:hover { color: var(--accent); opacity: 1; }
     &.active { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -452,29 +460,40 @@ a {
   .poem-card:hover { transform: none; }
 }
 
-/* Keep the bio and nav in view while the content scrolls, but only when the
-   window is tall enough to show them in full */
+/* Keep the bio in view while the content scrolls, but only when the window
+   is tall enough to show it in full */
 @media (min-height: 740px) {
-  .col-bio, .col-nav { position: sticky; top: 2rem; align-self: start; }
+  .col-bio { position: sticky; top: 2rem; align-self: start; }
 }
 
-/* Medium: bio on the left, horizontal nav above the content on the right */
+/* Home page on wide screens: the nav is its own column between the bio and
+   the content, listed vertically at full size, and stays in view */
+@media (min-width: 1181px) {
+  .home .layout {
+    grid-template-columns: 240px 260px minmax(0, 1fr);
+    grid-template-areas: "bio nav content";
+    grid-template-rows: auto;
+  }
+  .home .col-content { margin-top: 0; }
+  .home .site-nav {
+    ul { display: block; }
+    li { margin-bottom: 1rem; }
+    a { font-size: 2.4rem; }
+  }
+}
+@media (min-width: 1181px) and (min-height: 740px) {
+  .home .col-nav { position: sticky; top: 2rem; align-self: start; }
+}
+
+/* Medium: a little tighter */
 @media (max-width: 1180px) {
   .layout {
     grid-template-columns: 220px minmax(0, 1fr);
-    grid-template-areas:
-      "bio nav"
-      "bio content";
-    grid-template-rows: auto 1fr;
     column-gap: 3rem;
     padding: 3.5rem 3.5rem 3rem 2.5rem;
   }
-  .col-bio { grid-area: bio; }
-  .col-nav { grid-area: nav; position: static; }
-  .col-content { grid-area: content; margin-top: 2.25rem; }
+  .col-content { margin-top: 2.25rem; }
   .portrait { width: 220px; }
-  .site-nav ul { display: flex; flex-wrap: wrap; gap: 0 2rem; }
-  .site-nav li { margin-bottom: 0; }
   .theme-toggle { right: 1.25rem; }
 }
 
@@ -490,8 +509,7 @@ a {
   .col-content { margin-top: 1.75rem; }
   .portrait { width: 160px; }
   .col-nav { margin-top: 1.5rem; }
-  .site-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-  .site-nav li { margin-bottom: 0.5rem; }
+  .site-nav ul { gap: 0.5rem 1.25rem; }
   .site-nav a { font-size: 1.7rem; }
   .name { font-size: 1.7rem; }
   .recent-list li, .archive li { flex-direction: column; margin-bottom: 0.9rem; }

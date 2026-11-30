@@ -3,7 +3,7 @@
 
   {% include head.html %}
 
-  <body>
+  <body{% if page.layout == "home" %} class="home"{% endif %}>
     <div class="layout">
 
       {% include theme-toggle.html %}

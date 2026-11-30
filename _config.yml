@@ -29,10 +29,33 @@ soundcloud_url: https://soundcloud.com/danieltreacy
 bandcamp_url: https://danieltreacy.bandcamp.com/
 discogs_url: https://www.discogs.com/user/dtreacy
 
+# Notes: short posts shown in a timeline at /notes/
+# likes_api is the deployed likes Worker (see likes-worker/README.md). Leave it
+# empty and the like buttons stay hidden.
+likes_api: "https://notes-likes.danieltreacycom.workers.dev"
+#likes_api: "http://localhost:8787"
+
+collections:
+  notes:
+    output: true
+    permalink: /notes/:year:month:day-:title/
+
+defaults:
+  - scope:
+      type: notes
+    values:
+      layout: note
+
 # Build settings
 markdown: kramdown
 plugins:
   - jekyll-feed
+feed:
+  collections:
+    notes:
+      path: "/notes/feed.xml"
 exclude:
   - Gemfile
   - Gemfile.lock
+  - likes-worker
+  - bin

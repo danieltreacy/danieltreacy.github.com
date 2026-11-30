@@ -1,0 +1,20 @@
+{% comment %}
+  One note. Pass note=<the note>; pass body=content when rendering the note's
+  own page, where note.content is still the unrendered markdown.
+  The note's id (used for likes) is the last part of its URL, e.g. 20261130-143200.
+{% endcomment %}
+{% assign note_id = include.note.url | remove: "/notes/" | remove: "/" %}
+<article class="note h-entry" id="{{ note_id }}">
+  <div class="note-body e-content">
+    {{ include.body | default: include.note.content }}
+  </div>
+  <footer class="note-meta">
+    <a class="u-url" href="{{ include.note.url | relative_url }}"><time class="dt-published" datetime="{{ include.note.date | date_to_xmlschema }}">{{ include.note.date | date: "%-d %b %Y · %-I:%M %p" }}</time></a>
+    {% if site.likes_api != "" %}
+    <button class="like" type="button" data-note="{{ note_id }}" aria-pressed="false" aria-label="Like this note" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>
+      <span class="like-count"></span>
+    </button>
+    {% endif %}
+  </footer>
+</article>

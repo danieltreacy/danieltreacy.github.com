@@ -1,0 +1,21 @@
+name = "notes-likes"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE_URL = "https://www.danieltreacy.com"
+ALLOWED_ORIGINS = "https://www.danieltreacy.com,https://danieltreacy.com,http://localhost:4000,http://127.0.0.1:4000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "notes-likes"
+database_id = "85414d09-3fef-490e-aed4-d3db54369171"
+
+# At most 10 likes per IP per minute
+[[ratelimits]]
+name = "LIKE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

@@ -7,3 +7,7 @@ concepts/
 deploy.sh
 lastfm_api_key.rtf
 .idea/
+likes-worker/.wrangler/
+likes-worker/node_modules/
+likes-worker/.dev.vars*
+.env*

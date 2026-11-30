@@ -2,10 +2,23 @@
 layout: default
 ---
 
+{% assign latest_notes = site.notes | sort: "date" | reverse %}
+{% if latest_notes.size > 0 %}
+<section class="recent recent-notes">
+  <h2 class="recent-head">Latest notes <a href="{{ "/notes/" | relative_url }}">All notes</a></h2>
+  <div class="timeline">
+    {% for note in latest_notes limit: 2 %}
+    {% include note.html note=note %}
+    {% endfor %}
+  </div>
+</section>
+{% include likes-script.html %}
+{% endif %}
+
 <section class="recent">
   <h2 class="recent-head">Recent posts <a href="{{ "/feed.xml" | relative_url }}">RSS feed</a></h2>
   <ul class="recent-list">
-    {% for post in site.posts limit: 8 %}
+    {% for post in site.posts limit: 5 %}
     <li>
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time>
       <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>

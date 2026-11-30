@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Write a new note.
+#
+#   bin/note "Text of the note"     write it from the argument
+#   bin/note                        open $EDITOR to write it
+#   bin/note -p "Text"              also commit and push it
+#
+# Notes are markdown, saved to _notes/YYYY-MM-DD-HHMMSS.md.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+publish=false
+if [[ "${1:-}" == "-p" || "${1:-}" == "--publish" ]]; then
+  publish=true
+  shift
+fi
+
+stamp=$(date +%Y-%m-%d-%H%M%S)
+file="_notes/$stamp.md"
+if [[ -e "$file" ]]; then
+  echo "A note named $file already exists; try again in a second." >&2
+  exit 1
+fi
+
+if [[ $# -gt 0 ]]; then
+  body="$*"
+else
+  tmp=$(mktemp -t note).md
+  "${EDITOR:-vi}" "$tmp"
+  body=$(cat "$tmp")
+  rm -f "$tmp"
+fi
+
+if [[ -z "${body//[[:space:]]/}" ]]; then
+  echo "Empty note, nothing written." >&2
+  exit 1
+fi
+
+# The title is only used for the page <title> and the RSS feed: the note's
+# first line, without markdown, cut to 70 characters.
+title=$(printf '%s\n' "$body" | sed -n '/[^[:space:]]/{p;q;}' \
+  | sed -E 's/!?\[([^]]*)\]\([^)]*\)/\1/g; s/[*_`#>]//g; s/^[[:space:]]+//; s/[[:space:]]+$//' \
+  | cut -c1-70 | sed 's/"/\\"/g')
+
+cat > "$file" <<EOF
+---
+date: $(date "+%Y-%m-%d %H:%M:%S %z")
+title: "$title"
+---
+
+$body
+EOF
+
+echo "Wrote $file"
+
+if $publish; then
+  git add "$file"
+  git commit -m "Note: $title"
+  git push
+fi

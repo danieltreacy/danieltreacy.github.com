@@ -1,0 +1,6 @@
+---
+permalink: /notes/ids.json
+layout: null
+---
+{% comment %}The likes Worker reads this to accept likes only for notes that exist.{% endcomment %}
+[{% for note in site.notes %}"{{ note.url | remove: "/notes/" | remove: "/" }}"{% unless forloop.last %},{% endunless %}{% endfor %}]

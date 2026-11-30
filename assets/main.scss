@@ -501,15 +501,15 @@ a {
 @media (max-width: 720px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    /* Content first; nav and bio follow at the bottom of the page */
-    grid-template-areas: "content" "nav" "bio";
+    /* Nav at the top, then the content; the bio sits at the bottom of the page */
+    grid-template-areas: "nav" "content" "bio";
     grid-template-rows: auto;
     padding: 2rem 1.25rem;
   }
-  .col-bio { position: static; margin-top: 2rem; }
-  .col-content { margin-top: 0; }
+  .col-bio { position: static; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+  .col-content { margin-top: 1.75rem; }
   .portrait { width: 160px; }
-  .col-nav { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+  .col-nav { padding-right: 2.5rem; }
   .site-nav ul { gap: 0.5rem 1.25rem; }
   .site-nav a { font-size: 1.7rem; }
   .name { font-size: 1.7rem; }

@@ -4,4 +4,4 @@ title: Poems
 permalink: /poems/
 ---
 
-<p class="poetry-sub"><a href="{{ "/poems/feed.xml" | relative_url }}">RSS feed</a></p>
+<p class="poetry-sub"><a href="{{ "/feed/" | relative_url }}">Feed</a></p>

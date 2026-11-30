@@ -1,0 +1,7 @@
+---
+permalink: /poems/feed.xml
+layout: null
+---
+{%- comment -%}Hand-written rather than jekyll-feed, so poems keep their line breaks.{%- endcomment -%}
+{%- capture feed_title %}{{ site.title }} | Poems{% endcapture -%}
+{%- include atom-feed.html items=site.poems title=feed_title subtitle="Poems" home="/poems/" -%}

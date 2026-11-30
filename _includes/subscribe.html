@@ -5,6 +5,6 @@
     <input class="subscribe-input" id="subscribe-email-{{ include.place | default: "main" }}" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
     <button class="subscribe-button" type="submit">Subscribe</button>
   </div>
-  <p class="subscribe-note">No spam, just new blog posts. Unsubscribe any time. Or use the <a href="{{ "/feed.xml" | relative_url }}">RSS feed</a>.</p>
+  <p class="subscribe-note">No spam, just new blog posts. Unsubscribe any time.{% unless include.on_feed_page %} Or follow a <a href="{{ "/feed/" | relative_url }}">feed</a>.{% endunless %}</p>
 </form>
 {% endif %}

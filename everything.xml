@@ -1,0 +1,6 @@
+---
+permalink: /everything.xml
+layout: null
+---
+{%- assign everything = site.posts | concat: site.notes | concat: site.poems -%}
+{%- include atom-feed.html items=everything title=site.title subtitle="Everything: blog posts, notes and poems" -%}

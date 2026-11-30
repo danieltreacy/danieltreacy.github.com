@@ -1,0 +1,13 @@
+# The feeds listed on /feed/ and announced in every page's <head>, in order.
+- name: Everything
+  description: Blog posts, notes and poems, all in one feed.
+  path: /everything.xml
+- name: Blog posts
+  description: Longer writing. These are also the posts that go out by email.
+  path: /feed.xml
+- name: Notes
+  description: Short posts, like the ones you'd find on social media.
+  path: /notes/feed.xml
+- name: Poems
+  description: Poetry, with the line breaks kept.
+  path: /poems/feed.xml

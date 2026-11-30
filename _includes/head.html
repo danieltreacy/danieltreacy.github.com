@@ -20,7 +20,9 @@
   {% endif %}
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}?v={{ site.time | date: "%s" }}">
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
+  {% for feed in site.data.feeds %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}: {{ feed.name }}" href="{{ feed.path | absolute_url }}">
+  {% endfor %}
   
   {% if jekyll.environment == 'production' and site.goatcounter %}
   {% include goatcounter.html %}

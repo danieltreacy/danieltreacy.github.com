@@ -63,12 +63,12 @@ defaults:
 markdown: kramdown
 plugins:
   - jekyll-feed
+# Feeds: jekyll-feed makes /feed.xml (blog posts) and /notes/feed.xml.
+# everything.xml and poems-feed.xml are written by hand.
 feed:
   collections:
     notes:
       path: "/notes/feed.xml"
-    poems:
-      path: "/poems/feed.xml"
 exclude:
   - Gemfile
   - Gemfile.lock

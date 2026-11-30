@@ -1,0 +1,45 @@
+{%- comment -%}
+  A hand-written Atom feed, for feeds jekyll-feed can't make (several
+  collections in one) or gets wrong (poems, whose line breaks it drops).
+  Pass items=<list of documents>, title="...", subtitle="...".
+  Entry ids match jekyll-feed's, so an item has the same id in every feed.
+{%- endcomment -%}
+{%- assign items = include.items | sort: "date" | reverse -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title type="html">{{ include.title | xml_escape }}</title>
+  <subtitle>{{ include.subtitle | xml_escape }}</subtitle>
+  <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ include.home | default: "/" | absolute_url }}" rel="alternate" type="text/html" />
+  <id>{{ page.url | absolute_url | xml_escape }}</id>
+  <updated>{% if items.size > 0 %}{{ items.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  <author><name>{{ site.title | xml_escape }}</name></author>
+  {%- for item in items limit: 50 %}
+  {%- assign kind = item.collection -%}
+  {%- if kind == "notes" -%}
+    {%- assign item_title = item.content | strip_html | normalize_whitespace | truncate: 80 -%}
+    {%- assign item_body = item.content -%}
+    {%- assign kind_label = "Note" -%}
+  {%- elsif kind == "poems" -%}
+    {%- assign item_title = item.title -%}
+    {%- comment -%}Feed readers ignore the CSS that keeps a poem's line breaks, so make them real{%- endcomment -%}
+    {%- assign item_body = item.content | strip | newline_to_br | replace: "</p><br />", "</p>" | replace: "<br />
+<p>", "
+<p>" -%}
+    {%- assign kind_label = "Poem" -%}
+  {%- else -%}
+    {%- assign item_title = item.title -%}
+    {%- assign item_body = item.content -%}
+    {%- assign kind_label = "Blog post" -%}
+  {%- endif %}
+  <entry>
+    <title type="html">{{ item_title | xml_escape }}</title>
+    <link href="{{ item.url | absolute_url }}" rel="alternate" type="text/html" />
+    <id>{{ item.id | absolute_url | xml_escape }}</id>
+    <published>{{ item.date | date_to_xmlschema }}</published>
+    <updated>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</updated>
+    <category term="{{ kind_label }}" />
+    <content type="html" xml:base="{{ item.url | absolute_url }}"><![CDATA[{{ item_body | strip }}]]></content>
+  </entry>
+  {%- endfor %}
+</feed>

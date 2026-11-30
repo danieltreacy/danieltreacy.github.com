@@ -242,6 +242,41 @@ a {
 @keyframes like-pop { 50% { transform: scale(1.3); } }
 @media (prefers-reduced-motion: reduce) { .like.pop svg { animation: none; } }
 
+/* Feed page */
+.feed-list { list-style: none; margin: 1.75rem 0 0; padding: 0; }
+.feed-item { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.feed-item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.feed-item-name { margin: 0; font-size: 1rem; font-weight: 600; }
+.feed-item-open { color: var(--accent); font-size: 0.85rem; }
+.feed-item-desc { margin: 0.2rem 0 0.6rem !important; color: var(--quote); }
+.feed-item-url {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+}
+.feed-copy {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  &[hidden] { display: none; }
+  &:hover { border-color: var(--accent); }
+}
+
 /* Email signup */
 .subscribe {
   max-width: 36rem;
@@ -446,7 +481,7 @@ a {
 /* Phone: single column */
 @media (max-width: 720px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "bio" "nav" "content";
     grid-template-rows: auto;
     padding: 2rem 1.25rem;

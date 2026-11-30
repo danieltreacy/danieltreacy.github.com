@@ -4,7 +4,7 @@ title: Notes
 permalink: /notes/
 ---
 
-<p class="notes-intro">Short things, newest first. <a href="{{ "/notes/feed.xml" | relative_url }}">RSS feed</a></p>
+<p class="notes-intro">Short things, newest first. <a href="{{ "/feed/" | relative_url }}">Feed</a></p>
 
 {% assign notes = site.notes | sort: "date" | reverse %}
 {% if notes.size == 0 %}

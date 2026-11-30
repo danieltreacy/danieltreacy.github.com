@@ -42,6 +42,11 @@ title=$(printf '%s\n' "$body" | sed -n '/[^[:space:]]/{p;q;}' \
   | sed -E 's/!?\[([^]]*)\]\([^)]*\)/\1/g; s/[*_`#>]//g; s/^[[:space:]]+//; s/[[:space:]]+$//' \
   | cut -c1-70 | sed 's/"/\\"/g')
 
+# Turn bare URLs into links by wrapping them in <>, which markdown links (on
+# the site, in feeds and in email). URLs already in [text](url) or <url> are
+# left alone, and trailing punctuation stays outside the link.
+body=$(printf '%s' "$body" | perl -pe 's{(?<!\]\()(?<![<\[])\b(https?://\S+?)([.,;:!?)]*)(?=\s|$)}{<$1>$2}g')
+
 cat > "$file" <<EOF
 ---
 date: $(date "+%Y-%m-%d %H:%M:%S %z")

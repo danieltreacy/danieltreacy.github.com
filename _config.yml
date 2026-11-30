@@ -14,6 +14,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 title: Daniel Treacy
+timezone: Australia/Melbourne # dates on built pages; notes are re-shown in the viewer's zone
 email: daniel@danieltreacy.com
 description: The next little thing
 

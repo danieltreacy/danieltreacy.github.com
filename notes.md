@@ -16,4 +16,4 @@ permalink: /notes/
 {% endfor %}
 </div>
 
-{% include likes-script.html %}
+{% include notes-scripts.html %}

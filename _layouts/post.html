@@ -12,6 +12,8 @@ layout: default
     {{ content }}
   </div>
 
+  {% include subscribe.html place="post" %}
+
   {% if content contains "note-embed" %}
     {% include notes-scripts.html %}
   {% endif %}

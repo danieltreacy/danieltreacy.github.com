@@ -19,16 +19,20 @@ email: daniel@danieltreacy.com
 description: The next little thing
 
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://www.danieltreacy.com" # used for absolute links in the feeds and emails
 twitter_username: danieltreacy
 github_username:  danieltreacy
 instagram_username: danieltreacy
 goatcounter: danieltreacy # analytics site code; only loaded in production builds
-field_notes_url: "https://fieldnotesonbeingalive.substack.com/?utm_campaign=profile_chips"
+field_notes_url: "https://fieldnotesonbeingalive.substack.com/p/no-shareholder-value-was-created" # my last Substack post
 substack_url: https://substack.com/danieltreacy
 soundcloud_url: https://soundcloud.com/danieltreacy
 bandcamp_url: https://danieltreacy.bandcamp.com/
 discogs_url: https://www.discogs.com/user/dtreacy
+
+# Email subscriptions through Buttondown, which emails new posts from feed.xml.
+# Leave it empty and the signup form stays hidden.
+buttondown_username: "dtreacy"
 
 # Notes: short posts shown in a timeline at /notes/
 # likes_api is the deployed likes Worker (see likes-worker/README.md). Leave it

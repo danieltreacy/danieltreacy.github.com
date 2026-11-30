@@ -1,0 +1,10 @@
+{% if site.buttondown_username != "" %}
+<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown_username }}" method="post" target="_blank">
+  <label class="subscribe-label" for="subscribe-email-{{ include.place | default: "main" }}">Get new posts by email</label>
+  <div class="subscribe-row">
+    <input class="subscribe-input" id="subscribe-email-{{ include.place | default: "main" }}" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+    <button class="subscribe-button" type="submit">Subscribe</button>
+  </div>
+  <p class="subscribe-note">No spam, just new blog posts. Unsubscribe any time. Or use the <a href="{{ "/feed.xml" | relative_url }}">RSS feed</a>.</p>
+</form>
+{% endif %}

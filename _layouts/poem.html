@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+  {% include head.html %}
+
+  <body class="poetry">
+    {% include poetry-bar.html %}
+
+    <main class="poem-page">
+      <article class="poem-read">
+        <h1 class="poem-read-title">{{ page.title | escape }}</h1>
+        <div class="poem-text">
+          {{ content }}
+        </div>
+        <p class="poem-read-meta">
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+        </p>
+      </article>
+
+      {% comment %}Older and newer poems. Collection previous/next run oldest to newest.{% endcomment %}
+      <nav class="poem-pager" aria-label="More poems">
+        {% if page.next %}
+        <a class="poem-pager-newer" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title | escape }}</a>
+        {% endif %}
+        <a class="poem-pager-all" href="{{ "/poems/" | relative_url }}">All poems</a>
+        {% if page.previous %}
+        <a class="poem-pager-older" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title | escape }}</a>
+        {% endif %}
+      </nav>
+    </main>
+  </body>
+
+</html>

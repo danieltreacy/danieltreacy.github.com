@@ -1,0 +1,6 @@
+{% comment %}Top bar for the full-screen poetry pages.{% endcomment %}
+<header class="poetry-bar">
+  <a class="poetry-home" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+  <a class="poetry-section{% if page.layout == "poems" %} active{% endif %}" href="{{ "/poems/" | relative_url }}">Poems</a>
+  {% include theme-toggle.html %}
+</header>

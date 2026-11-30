@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+  {% include head.html %}
+
+  <body class="poetry">
+    {% include poetry-bar.html %}
+
+    <main class="poetry-main">
+      <div class="poetry-intro">
+        <h1 class="poetry-title">{{ page.title | escape }}</h1>
+        {{ content }}
+      </div>
+
+      {% assign poems = site.poems | sort: "date" | reverse %}
+      {% if poems.size == 0 %}
+      <p class="poetry-empty">Nothing here yet.</p>
+      {% endif %}
+
+      <div class="poem-wall">
+        {% for poem in poems %}
+        {% comment %}Long poems are cut short on the wall, with a fade.{% endcomment %}
+        {% assign line_count = poem.content | strip_html | strip | newline_to_br | split: "<br" | size %}
+        <article class="poem-card{% if line_count > 24 %} is-long{% endif %}" style="--i: {{ forloop.index0 }}">
+          <h2 class="poem-card-title"><a href="{{ poem.url | relative_url }}">{{ poem.title | escape }}</a></h2>
+          <div class="poem-text">
+            {{ poem.content }}
+          </div>
+          <footer class="poem-card-meta">
+            <time datetime="{{ poem.date | date_to_xmlschema }}">{{ poem.date | date: "%B %Y" }}</time>
+            {% if line_count > 24 %}<span class="poem-card-more">Read the whole poem</span>{% endif %}
+          </footer>
+        </article>
+        {% endfor %}
+      </div>
+    </main>
+
+    <script src="{{ "/assets/poems.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>
+  </body>
+
+</html>

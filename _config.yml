@@ -44,12 +44,20 @@ collections:
   notes:
     output: true
     permalink: /notes/:year:month:day-:title/
+  # Poems: shown as a full-screen wall of cards at /poems/
+  poems:
+    output: true
+    permalink: /poems/:title/
 
 defaults:
   - scope:
       type: notes
     values:
       layout: note
+  - scope:
+      type: poems
+    values:
+      layout: poem
 
 # Build settings
 markdown: kramdown
@@ -59,6 +67,8 @@ feed:
   collections:
     notes:
       path: "/notes/feed.xml"
+    poems:
+      path: "/poems/feed.xml"
 exclude:
   - Gemfile
   - Gemfile.lock

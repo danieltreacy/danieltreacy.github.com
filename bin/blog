@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Write a new blog post.
+#
+#   bin/blog "Title of the post"      create it and open $EDITOR
+#   bin/blog -p "Title of the post"   also commit and push it when you're done
+#
+# Posts are saved to _posts/YYYY-MM-DD-title.md. If you close the editor
+# without writing anything below the front matter, the file is removed.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+publish=false
+if [[ "${1:-}" == "-p" || "${1:-}" == "--publish" ]]; then
+  publish=true
+  shift
+fi
+
+if [[ $# -eq 0 ]]; then
+  echo "Usage: bin/blog [-p] \"Title of the post\"" >&2
+  exit 1
+fi
+
+title="$*"
+slug=$(printf '%s' "$title" | iconv -f utf-8 -t ascii//TRANSLIT 2>/dev/null | tr '[:upper:]' '[:lower:]' \
+  | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
+[[ -n "$slug" ]] || slug=untitled
+day=$(date +%Y-%m-%d)
+file="_posts/$day-$slug.md"
+if [[ -e "$file" ]]; then
+  echo "$file already exists." >&2
+  exit 1
+fi
+
+yaml_title=${title//\\/\\\\}
+yaml_title=${yaml_title//\"/\\\"}
+cat > "$file" <<POST
+---
+layout: post
+title: "$yaml_title"
+date: $(date "+%Y-%m-%d %H:%M:%S %z")
+---
+
+POST
+
+"${EDITOR:-vi}" "$file"
+
+if [[ -z "$(awk 'n >= 2 { print } /^---$/ { n++ }' "$file" | tr -d '[:space:]')" ]]; then
+  rm "$file"
+  echo "Empty post, nothing saved." >&2
+  exit 1
+fi
+
+echo "Wrote $file (it will be at /${day//-//}/$slug.html)"
+
+if $publish; then
+  git add "$file"
+  git commit -m "Post: $title"
+  git push
+fi

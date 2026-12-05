@@ -47,6 +47,10 @@ In the Shortcuts app, tap **+**, name it **Add to blog**, then tap the
 Then add these actions in order. Words in *italics* are magic variables:
 tap the field and pick them from the variables bar.
 
+Each **If** should have exactly one condition. Newer versions of iOS may add
+a blank second **Condition** row, which stops the Shortcut with "Please
+choose a value for each parameter". Delete it with its **⊖** button.
+
 **Keep the token and the photo**
 
 1. **Text** — paste the GitHub token.

@@ -7,6 +7,9 @@ Two Drafts action scripts live here:
 
 Both use the same GitHub token, so you only set that up once.
 
+To add images, see `tools/shortcuts/add-image.md`: a share-sheet Shortcut
+that uploads a photo and copies the markdown to paste into a draft.
+
 ## Notes
 
 `post-note.js` is a Drafts action script. It posts the current draft as a

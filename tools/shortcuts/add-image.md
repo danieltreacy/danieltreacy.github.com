@@ -47,6 +47,12 @@ In the Shortcuts app, tap **+**, name it **Add to blog**, then tap the
 Then add these actions in order. Words in *italics* are magic variables:
 tap the field and pick them from the variables bar.
 
+**Check every action's input.** When you add an action, Shortcuts feeds
+it the output of the action above it, which is often the wrong thing. The
+classic: step 6 picks up *Width* from step 4 and uploads a picture of the
+number "3024" instead of your photo. Tap each input and make sure it's the
+variable the step names.
+
 Each **If** should have exactly one condition. Newer versions of iOS may add
 a blank second **Condition** row, which stops the Shortcut with "Please
 choose a value for each parameter". Delete it with its **⊖** button.
@@ -61,7 +67,7 @@ choose a value for each parameter". Delete it with its **⊖** button.
 
 4. **Get Details of Images** — *Width* of *Photo*.
 5. **If** *Width* **is greater than** `1600`
-6. &nbsp;&nbsp;**Resize Image** — *Photo* to width `1600`, height `Auto Height`.
+6. &nbsp;&nbsp;**Resize Image** — *Photo* (not *Width*) to width `1600`, height `Auto Height`.
 7. &nbsp;&nbsp;**Set Variable** — `Photo` to *Resized Image*.
 8. **End If** (delete the empty *Otherwise* if Shortcuts adds one)
 

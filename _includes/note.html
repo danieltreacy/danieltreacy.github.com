@@ -16,7 +16,7 @@
 <article class="note h-entry" id="{{ note_id }}">
 {% endif %}
   <div class="note-body e-content">
-    {{ include.body | default: include.note.content }}
+    {{ include.body | default: include.note.content | replace: "<img ", '<img loading="lazy" decoding="async" ' }}
   </div>
   <footer class="note-meta">
     <a class="u-url" href="{{ include.note.url | relative_url }}"><time class="dt-published" datetime="{{ include.note.date | date_to_xmlschema }}">{{ include.note.date | date: "%-d %b %Y · %-I:%M %p" }}</time></a>

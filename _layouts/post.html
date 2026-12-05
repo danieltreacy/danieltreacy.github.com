@@ -8,8 +8,8 @@ layout: default
     {% if page.author %}· <span itemprop="author">{{ page.author }}</span>{% endif %}
   </p>
 
-  <div itemprop="articleBody">
-    {{ content }}
+  <div class="post-body" itemprop="articleBody">
+    {{ content | replace: "<img ", '<img loading="lazy" decoding="async" ' }}
   </div>
 
   {% include subscribe.html place="post" %}

@@ -162,3 +162,16 @@ there.
   Finder → Quick Actions → **Add to blog**.
 - Accented letters are dropped from the file name ("café" → `caf`). The
   alt text keeps them.
+
+## Captions
+
+To put a caption under a photo, write it in italics on the line straight
+after the image, with no blank line between:
+
+```
+![Blueberry hot sauce](https://www.danieltreacy.com/assets/images/...jpg)
+*The good stuff, from the market*
+```
+
+On the site it shows as small grey text under the photo. In feed readers
+and emails it's just an italic line under the image.

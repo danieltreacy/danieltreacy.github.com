@@ -175,6 +175,23 @@ a {
   pre { overflow-x: auto; font-size: 0.85em; }
   blockquote { margin: 1em 0; padding-left: 1em; border-left: 2px solid var(--rule); color: var(--quote); }
 }
+
+/* Photos in posts and notes. A caption is an italic line straight under
+   the image, in the same paragraph:
+     ![Alt text](https://.../photo.jpg)
+     *The caption*                                                        */
+.post-body, .note-body {
+  img { display: block; border-radius: 8px; }
+  img + em {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-style: normal;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+}
+.post-body p:has(> img) { margin: 2rem 0; }
 .app-icon { display: block; width: 64px; height: 64px; margin: 0 0 1rem -4px; }
 .screenshot { display: block; margin: 0 0 1.5em; border-radius: 8px; border: 1px solid var(--rule); }
 .recent { max-width: 36rem; }

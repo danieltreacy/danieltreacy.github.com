@@ -1,4 +1,13 @@
-# Posting notes from Drafts
+# Posting from Drafts
+
+Two Drafts action scripts live here:
+
+- `post-note.js` posts the current draft as a **note**.
+- `post-blog.js` posts the current draft as a **blog post**.
+
+Both use the same GitHub token, so you only set that up once.
+
+## Notes
 
 `post-note.js` is a Drafts action script. It posts the current draft as a
 note, by committing `_notes/YYYY-MM-DD-HHMMSS.md` to this repo through
@@ -27,12 +36,13 @@ Copy the token. It's only shown once.
 This token can only edit this one repository. If your phone is lost, delete
 it on the same GitHub page and nothing else is exposed.
 
-### 2. Make the action in Drafts
+### 2. Make the actions in Drafts
 
 1. In Drafts, open the action list and create a new action. Name it
    something like **Post note**.
 2. Add a **Script** step and paste in the whole of `post-note.js`.
 3. Save it.
+4. Do the same again for **Post blog**, pasting in `post-blog.js`.
 
 Creating your own actions may need Drafts Pro.
 
@@ -41,6 +51,30 @@ Creating your own actions may need Drafts Pro.
 Write a note, run **Post note**, and paste the token when Drafts asks for
 it. Drafts keeps it in your device's keychain, so you're only asked once.
 The token is never stored in the script or in this repo.
+
+## Blog posts
+
+`post-blog.js` commits `_posts/YYYY-MM-DD-title.md`, the same file
+`bin/blog` writes: same name, front matter and URL. The first line of the
+draft is the title (a leading `# ` is dropped, so a markdown heading works);
+everything below it is the post, in markdown, as you'd write it in
+`bin/blog`.
+
+```
+# Why Botticelli
+
+The post starts here...
+```
+
+Before posting it shows the title and URL and asks you to confirm, since
+a blog post is harder to take back than a note. Set
+`CONFIRM_BEFORE_POSTING` to `false` to skip that. When it works it copies
+the post's link and archives the draft, like the note action
+(`ARCHIVE_AFTER_POSTING`).
+
+The post is dated the moment you post it, in your phone's time zone. If a
+post with the same date and title already exists, it fails with a 422 and
+changes nothing.
 
 ## Writing notes
 
@@ -57,12 +91,13 @@ nothing is lost:
   action forgets it, so run it again and paste a new one.
 - **403 or 404:** the token can't write to this repo. Check its repository
   access and the *Contents: Read and write* permission.
+- **422** (blog posts): a post with that date and title already exists.
 
-If the note was posted but doesn't appear on the site, check the latest
+If a note or post went through but doesn't appear on the site, check the latest
 GitHub Pages build under the repo's **Actions** tab.
 
-## Keeping it in step with bin/note
+## Keeping them in step with bin/note and bin/blog
 
 The file name, front matter, title and URL rules are duplicated in
-`post-note.js` and `bin/note`. If you change one, change the other, then
-re-paste the script into Drafts.
+`post-note.js` and `bin/note`, and in `post-blog.js` and `bin/blog`. If you
+change one, change its partner, then re-paste the script into Drafts.

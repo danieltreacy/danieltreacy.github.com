@@ -192,6 +192,8 @@ a {
   }
 }
 .post-body p:has(> img) { margin: 2rem 0; }
+/* Keep the notes timeline scannable: tall photos get narrower, not taller */
+.note-body img { max-height: 30rem; width: auto; }
 .app-icon { display: block; width: 64px; height: 64px; margin: 0 0 1rem -4px; }
 .screenshot { display: block; margin: 0 0 1.5em; border-radius: 8px; border: 1px solid var(--rule); }
 .recent { max-width: 36rem; }

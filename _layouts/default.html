@@ -27,6 +27,9 @@
       </main>
 
     </div>
+    {% if content contains '<img loading="lazy"' %}
+    <script src="{{ "/assets/lightbox.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>
+    {% endif %}
   </body>
 
 </html>

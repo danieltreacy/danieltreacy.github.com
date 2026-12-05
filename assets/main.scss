@@ -192,8 +192,77 @@ a {
   }
 }
 .post-body p:has(> img) { margin: 2rem 0; }
-/* Keep the notes timeline scannable: tall photos get narrower, not taller */
-.note-body img { max-height: 30rem; width: auto; }
+/* Shown smaller in place; tap to see them full size (assets/lightbox.js).
+   Tall photos get narrower, not taller. */
+.post-body img { max-height: 24rem; width: auto; }
+.note-body img { max-height: 18rem; width: auto; }
+.zoomable { cursor: zoom-in; }
+.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Full-screen photo overlay */
+.lightbox-active, .lightbox-active body { overflow: hidden; }
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #000;
+  opacity: 0;
+  cursor: zoom-out;
+  touch-action: none;
+  transition: opacity 0.2s ease;
+  &.open { opacity: 1; }
+}
+.lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  img {
+    display: block;
+    max-width: 100vw;
+    max-height: calc(100vh - 7rem);
+    max-height: calc(100dvh - 7rem);
+    object-fit: contain;
+    transform: scale(0.96);
+    transition: transform 0.2s ease;
+  }
+  figcaption {
+    max-width: 36rem;
+    margin-top: 0.85rem;
+    padding: 0 1.25rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+.lightbox.open .lightbox-figure img { transform: none; }
+.lightbox.dragging .lightbox-figure img { transition: none; }
+@media (min-width: 700px) {
+  .lightbox-figure img { max-width: calc(100vw - 4rem); border-radius: 6px; }
+}
+.lightbox-close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 0.75rem);
+  right: calc(env(safe-area-inset-right) + 0.75rem);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  &:hover { background: rgba(255, 255, 255, 0.24); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox, .lightbox-figure img { transition: none; }
+  .lightbox .lightbox-figure img { transform: none; }
+}
 .app-icon { display: block; width: 64px; height: 64px; margin: 0 0 1rem -4px; }
 .screenshot { display: block; margin: 0 0 1.5em; border-radius: 8px; border: 1px solid var(--rule); }
 .recent { max-width: 36rem; }

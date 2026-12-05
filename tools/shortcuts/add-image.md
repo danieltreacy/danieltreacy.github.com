@@ -111,12 +111,12 @@ choose a value for each parameter". Delete it with its **⊖** button.
 
 **Say what went wrong, or copy the markdown**
 
-GitHub's reply has a top-level `message` only when something went wrong.
+Shortcuts reads GitHub's reply as plain text, not a dictionary, so check the
+text: only a successful upload's reply contains `"commit"`.
 
-23. **Get Dictionary Value** — Value for `message` in *Contents of URL*.
-    Tap the input and check it really is *Contents of URL*.
-24. **If** *Dictionary Value* **has any value**
-25. &nbsp;&nbsp;**Show Alert** — `Not uploaded: `*Dictionary Value*
+23. **Get Text from Input** — *Contents of URL*.
+24. **If** *Text* **does not contain** `"commit"` (with the quote marks)
+25. &nbsp;&nbsp;**Show Alert** — `Not uploaded: `*Text*
 26. &nbsp;&nbsp;**Stop This Shortcut**
 27. **End If** (delete the empty *Otherwise* if Shortcuts adds one)
 28. **Text** — `![`*Alt*`](https://www.danieltreacy.com/`*Path*`)`

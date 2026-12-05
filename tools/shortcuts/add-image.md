@@ -109,17 +109,19 @@ choose a value for each parameter". Delete it with its **⊖** button.
       - `content` (Text) → *Base64 Encoded*
       - `branch` (Text) → `master`
 
-**Copy the markdown, or say what went wrong**
+**Say what went wrong, or copy the markdown**
 
-23. **Get Dictionary Value** — Value for `content` in *Contents of URL*.
+GitHub's reply has a top-level `message` only when something went wrong.
+
+23. **Get Dictionary Value** — Value for `message` in *Contents of URL*.
+    Tap the input and check it really is *Contents of URL*.
 24. **If** *Dictionary Value* **has any value**
-25. &nbsp;&nbsp;**Text** — `![`*Alt*`](https://www.danieltreacy.com/`*Path*`)`
-26. &nbsp;&nbsp;**Copy to Clipboard** — *Text*.
-27. &nbsp;&nbsp;**Show Notification** — `Uploaded. Markdown copied.`
-28. **Otherwise**
-29. &nbsp;&nbsp;**Get Dictionary Value** — Value for `message` in *Contents of URL*.
-30. &nbsp;&nbsp;**Show Alert** — `Not uploaded: `*Dictionary Value*
-31. **End If**
+25. &nbsp;&nbsp;**Show Alert** — `Not uploaded: `*Dictionary Value*
+26. &nbsp;&nbsp;**Stop This Shortcut**
+27. **End If** (delete the empty *Otherwise* if Shortcuts adds one)
+28. **Text** — `![`*Alt*`](https://www.danieltreacy.com/`*Path*`)`
+29. **Copy to Clipboard** — *Text*.
+30. **Show Notification** — `Uploaded. Markdown copied.`
 
 ## 3. Try it
 
@@ -133,6 +135,11 @@ there.
 
 ## When something goes wrong
 
+- **The image uploads but is 0 bytes:** a magic variable is wired to the
+  wrong thing. Check step 9 converts *Photo*, step 21 encodes *Converted
+  Image*, and step 22's `content` is the *Base64 Encoded* variable. To see
+  what's being sent, put a **Quick Look** of *Base64 Encoded* just before
+  step 22: it should be a huge block of characters, not blank.
 - **"Bad credentials":** the token expired or was mistyped. Make a new one
   and paste it into step 1.
 - **"Resource not accessible" or "Not Found":** the token can't write to
